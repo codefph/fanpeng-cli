@@ -6,7 +6,7 @@
   "license": "ISC",
   "author": "perry <15712074094@163.com>",
   "bin": {
-    "fanpeng-cli": "lib/core.js"
+    "fanpeng-cli": "bin/index.js"
   },
   "directories": {
     "lib": "lib",
