@@ -22,7 +22,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@fanpeng-cli/utils": "^1.0.2"
+    "@fanpeng-cli/utils": "workspace:*"
   },
   "gitHead": "50a7129c5751863f260acc8f44d9119390a99664"
 }
