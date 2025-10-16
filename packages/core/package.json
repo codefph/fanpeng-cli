@@ -5,9 +5,8 @@
   "homepage": "",
   "license": "ISC",
   "author": "perry <15712074094@163.com>",
-  "bin": {
-    "fanpeng-cli": "bin/index.js"
-  },
+  "type": "commonjs",
+  "main": "lib/index.js",
   "directories": {
     "lib": "lib",
     "test": "__tests__"
@@ -22,7 +21,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@fanpeng-cli/utils": "workspace:*"
+    "@fanpeng-cli/utils": "workspace:*",
+    "npmlog": "^7.0.1",
+    "yargs": "^18.0.0"
   },
   "gitHead": "50a7129c5751863f260acc8f44d9119390a99664"
 }

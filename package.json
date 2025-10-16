@@ -1,19 +1,25 @@
 {
   "name": "fanpeng-cli",
-  "version": "1.0.0",
+  "version": "1.0.5",
   "description": "",
-  "main": "index.js",
+  "bin": {
+    "fanpeng-cli": "bin/index.js"
+  },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node packages/core/bin/index.js",
     "commit": "cz-zh-cn"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.18.3",
+  "dependencies": {
+    "@fanpeng-cli/core": "workspace:*"
+  },
   "devDependencies": {
     "commitizen": "^4.3.1",
     "cz-conventional-template-zh-cn": "^1.0.2",
