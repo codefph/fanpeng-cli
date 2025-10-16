@@ -1,0 +1,16 @@
+42 error Error: Command failed with exit code 1: pnpm install --lockfile-only --ignore-scripts
+42 error Scope: all 3 workspace projects
+42 error Progress: resolved 1, reused 0, downloaded 0, added 0
+42 error /Users/afeng/Documents/fanpeng-cli/packages/core:
+42 error  ERR_PNPM_FETCH_404  GET https://registry.npmjs.org/@fanpeng-cli%2Futils: Not Found - 404
+42 error
+42 error This error happened while installing a direct dependency of /Users/afeng/Documents/fanpeng-cli/packages/core
+42 error
+42 error @fanpeng-cli/utils is not in the npm registry, or you have no permission to fetch it.
+42 error
+42 error An authorization header was used: Bearer npm_[hidden]
+42 error     at makeError (/Users/afeng/Documents/fanpeng-cli/node_modules/.pnpm/execa@5.0.0/node_modules/execa/lib/error.js:59:11)
+42 error     at handlePromise (/Users/afeng/Documents/fanpeng-cli/node_modules/.pnpm/execa@5.0.0/node_modules/execa/index.js:114:26)
+42 error     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+42 error     at async VersionCommand.updatePackageVersions (/Users/afeng/Documents/fanpeng-cli/node_modules/.pnpm/lerna@9.0.0_@types+node@24.7.2/node_modules/lerna/dist/index.js:10335:11)
+42 error     at async Promise.all (index 0)

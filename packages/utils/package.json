@@ -1,6 +1,6 @@
 {
   "name": "@fanpeng-cli/utils",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "> TODO: description",
   "homepage": "",
   "license": "ISC",
@@ -15,6 +15,9 @@
   ],
   "scripts": {
     "test": "node ./__tests__/utils.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "gitHead": "50a7129c5751863f260acc8f44d9119390a99664"
 }
