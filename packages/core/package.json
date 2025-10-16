@@ -17,6 +17,7 @@
     "test": "node ./__tests__/core.test.js"
   },
   "dependencies": {
-    "@fanpeng-cli/utils": "workspace:*"
-  }
+    "@fanpeng-cli/utils": "1.0.1"
+  },
+  "gitHead": "50a7129c5751863f260acc8f44d9119390a99664"
 }
