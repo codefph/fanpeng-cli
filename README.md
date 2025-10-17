@@ -13,5 +13,6 @@
 - 入口文件 `bin/index.js`
 - 使用 `yargs` 库进行脚手架打搭建
 - 核心包 `@fanpeng-cli/core`
+- 命令包 `@fanpeng-cli/command`
 - 工具包 `@fanpeng-cli/utils`
 - 使用 `pnpm commit` 进行约定式提交，`git add .` `pnpm commit` `git push`

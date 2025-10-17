@@ -4,6 +4,7 @@ const npmlog = require('npmlog')
 module.exports = function fanpengCli() {
   const cli = yargs()
   return globalOptions(cli)
+    .scriptName('fanpeng-cli')
     .usage('Usage: $0 <command> [options]')
     .demandCommand(1, '请指定一个命令。 使用 $0 --help 查看所有命令。')
     .recommendCommands()
@@ -16,11 +17,9 @@ module.exports = function fanpengCli() {
       }
       cli.exit(actual.exitCode > 0 ? actual.exitCode : 1, actual)
     })
-    .option('debug', {
-      type: 'boolean',
-      description: '开启调试模式',
-      default: false,
-    })
+    .alias('h', 'help')
+    .alias('v', 'version')
+    .help()
 }
 function globalOptions(cli) {
   const opts = {
