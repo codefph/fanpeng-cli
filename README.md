@@ -16,3 +16,5 @@
 - 命令包 `@fanpeng-cli/command`
 - 工具包 `@fanpeng-cli/utils`
 - 使用 `pnpm commit` 进行约定式提交，`git add .` `pnpm commit` `git push`
+- 使用 `@calck/prompts` 进行交互式命令行交互
+- 使用 `cross-spawn` 进行命令行执行
