@@ -23,7 +23,6 @@
   "dependencies": {
     "@fanpeng-cli/commands": "workspace:*",
     "@fanpeng-cli/utils": "workspace:*",
-    "@fanpeng-cli/utils/log": "workspace:*",
     "root-check": "^2.0.0",
     "user-home": "^3.0.0",
     "yargs": "^18.0.0"

@@ -23,12 +23,12 @@ importers:
       '@clack/prompts':
         specifier: ^0.11.0
         version: 0.11.0
+      '@fanpeng-cli/utils':
+        specifier: workspace:*
+        version: link:../utils
       cross-spawn:
         specifier: ^7.0.6
         version: 7.0.6
-      npmlog:
-        specifier: ^7.0.1
-        version: 7.0.1
 
   packages/core:
     dependencies:
@@ -38,9 +38,6 @@ importers:
       '@fanpeng-cli/utils':
         specifier: workspace:*
         version: link:../utils
-      npmlog:
-        specifier: ^7.0.1
-        version: 7.0.1
       root-check:
         specifier: ^2.0.0
         version: 2.0.0
