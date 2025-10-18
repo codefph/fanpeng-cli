@@ -1,0 +1,28 @@
+{
+  "version": "6.0",
+  "nxVersion": "21.6.4",
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {},
+    "nonProjectFiles": [
+      {
+        "file": "README.md",
+        "hash": "6315791618422703119"
+      },
+      {
+        "file": "__tests__/fanpeng-cli.test.js",
+        "hash": "1909019421448557514"
+      },
+      {
+        "file": "lib/index.js",
+        "hash": "12768383258676322127"
+      },
+      {
+        "file": "package.json",
+        "hash": "18320828782066581293"
+      }
+    ]
+  },
+  "externalNodesHash": "3244421341483603138"
+}

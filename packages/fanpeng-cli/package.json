@@ -1,0 +1,29 @@
+{
+  "name": "fanpeng-cli",
+  "version": "1.0.6",
+  "description": "fanpeng-cli",
+  "homepage": "",
+  "bin": {
+    "fanpeng-cli": "lib/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/fanpeng1996/fanpeng-cli.git"
+  },
+  "license": "ISC",
+  "author": "perry <15712074094@163.com>",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "test": "node ./__tests__/fanpeng-cli.test.js"
+  },
+  "dependencies": {
+    "@fanpeng-cli/core": "workspace:*",
+    "import-local": "^3.2.0"
+  }
+}
