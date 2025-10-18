@@ -1,4 +1,4 @@
-const npmlog = require('npmlog')
+const log = require('@fanpeng-cli/utils/log')
 const Command = require('../command')
 function factory(argv) {
   return new ListCommand(argv)

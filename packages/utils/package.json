@@ -4,6 +4,7 @@
   "description": "> TODO: description",
   "homepage": "",
   "license": "ISC",
+  "type":"commonjs",
   "author": "perry <15712074094@163.com>",
   "main": "lib/index.js",
   "directories": {
@@ -11,7 +12,7 @@
     "test": "__tests__"
   },
   "files": [
-    "lib"
+    "log"
   ],
   "scripts": {
     "test": "node ./__tests__/utils.test.js"
@@ -19,5 +20,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "gitHead": "50a7129c5751863f260acc8f44d9119390a99664"
+  "gitHead": "50a7129c5751863f260acc8f44d9119390a99664",
+  "dependencies": {
+    "npmlog": "^7.0.1"
+  }
 }

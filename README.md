@@ -6,7 +6,6 @@
 - 在lerna.json中配置配置主版本
 - pnpm workspace 负责包的安装`pnpm install`，依赖管理
 - pnpm --filter <name> 负责指定包的安装，依赖管理
-- 发布主包时，使用 `pnpm publish`
 - 发布packages包时，使用 `lerna publish`
 
 ### 项目说明

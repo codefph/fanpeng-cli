@@ -1,4 +1,4 @@
-const npmlog = require('npmlog')
+const log = require('@fanpeng-cli/utils/log')
 const prompts = require('@clack/prompts')
 const spawn = require('cross-spawn')
 const Command = require('../command')
@@ -71,8 +71,8 @@ class InitCommand extends Command {
       process.exit(status)
     }
     if(error){
-      npmlog.error(`命令执行失败 ${command} ${args.join(' ')}`)
-      npmlog.error(error)
+      log.error(`命令执行失败 ${command} ${args.join(' ')}`)
+      log.error(error)
       process.exit(1)
     }
   }

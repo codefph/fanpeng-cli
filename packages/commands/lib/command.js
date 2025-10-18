@@ -1,5 +1,5 @@
 // command 基类
-const npmlog = require('npmlog');
+const log = require('@fanpeng-cli/utils/log');
 const Project = require('./project.js')
 module.exports = class Command {
   name = ''
@@ -10,7 +10,7 @@ module.exports = class Command {
   pkgInfo
   get project() {
     if (!this._project) {
-      npmlog.error('项目未初始化')
+      log.error('项目未初始化')
     }
     return this._project
   }
@@ -40,19 +40,19 @@ module.exports = class Command {
       })
     })
     runner.then(()=>{
-      npmlog.info('命令执行完成')
+      log.info('命令执行完成')
     }).catch((err)=>{
-      npmlog.error('命令执行失败',err)
+      log.error('命令执行失败',err)
     })
   }
 
   initialize() {
-    throw npmlog.error('initialize 方法未实现')
+    throw log.error('initialize 方法未实现')
   }
 
   // 命令执行入口
   execute() {
-    throw npmlog.error('execute 方法未实现')
+    throw log.error('execute 方法未实现')
   }
 
   pkgFromUserAgent(userAgent) {

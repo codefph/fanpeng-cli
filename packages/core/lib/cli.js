@@ -1,8 +1,20 @@
 // 创建yargs并设置全局参数
 const yargs = require('yargs')
-const npmlog = require('npmlog')
-module.exports = function fanpengCli() {
-  const cli = yargs()
+const fs = require('fs')
+const log = require('@fanpeng-cli/utils/log')
+// cli 入口函数
+module.exports = function fanpengCli(argv) {
+  const cli = yargs(argv)
+  try{
+    checkRootUser()
+    checkUserHome()
+    checkInputArgs(cli)
+  } catch (err) { 
+    cli.exit(1, err)
+  }
+  log.verbose('cli argv: %o', cli.argv)
+
+  // 设置全局参数
   return globalOptions(cli)
     .scriptName('fanpeng-cli')
     .usage('Usage: $0 <command> [options]')
@@ -11,9 +23,9 @@ module.exports = function fanpengCli() {
     .strict()
     .fail((msg, err) => {
       const actual = err || new Error(msg)
-      npmlog.error(msg)
+      log.error(msg)
       if (err) {
-        npmlog.error(err)
+        log.error(err)
       }
       cli.exit(actual.exitCode > 0 ? actual.exitCode : 1, actual)
     })
@@ -27,8 +39,30 @@ function globalOptions(cli) {
       type: 'boolean',
       description: '开启调试模式',
       default: false,
+      hidden: true,
     },
   }
   const globalKeys = Object.keys(opts)
   return cli.options(opts).group(globalKeys, '全局参数:')
+}
+// 检查是否为root用户
+function checkRootUser() {
+  const rootCheck = require('root-check').default
+  rootCheck()
+}
+// 检查用户主目录
+function checkUserHome() {
+  const userHome = require('user-home')
+  if (!userHome || !fs.existsSync(userHome)) {
+    throw log.error('请设置用户主目录')
+  }
+}
+// 入参检查
+function checkInputArgs(cli) {
+  const argv = cli.argv
+  if(argv.debug) {
+    log.level = 'verbose'
+  } else {
+    log.level = 'info'
+  }
 }
