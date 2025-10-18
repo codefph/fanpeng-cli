@@ -3,10 +3,10 @@ const prompts = require('@clack/prompts')
 const spawn = require('cross-spawn')
 const Command = require('../command')
 function factory(argv) {
-  return new ListCommand(argv)
+  return new InitCommand(argv)  
 }
-// list command 具体实现
-class ListCommand extends Command {
+// init command 具体实现
+class InitCommand extends Command {
 
   FRAMEWORKS = [
     { 
@@ -80,5 +80,5 @@ class ListCommand extends Command {
 
 module.exports = {
   factory,
-  ListCommand,
+  InitCommand,
 }

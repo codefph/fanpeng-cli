@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@fanpeng-cli/core':
-        specifier: workspace:*
-        version: link:packages/core
     devDependencies:
       commitizen:
         specifier: ^4.3.1
@@ -48,6 +44,15 @@ importers:
       yargs:
         specifier: ^18.0.0
         version: 18.0.0
+
+  packages/fanpeng-cli:
+    dependencies:
+      '@fanpeng-cli/core':
+        specifier: workspace:*
+        version: link:../core
+      import-local:
+        specifier: ^3.2.0
+        version: 3.2.0
 
   packages/utils: {}
 
@@ -1372,6 +1377,11 @@ packages:
 
   import-local@3.1.0:
     resolution: {integrity: sha512-ASB07uLtnDs1o6EHjKpX34BKYDSqnFerfTOJL2HvMqF70LnxpjkzDB8J44oT9pu4AMPkQwf8jl6szgvNd2tRIg==}
+    engines: {node: '>=8'}
+    hasBin: true
+
+  import-local@3.2.0:
+    resolution: {integrity: sha512-2SPlun1JUPWoM6t3F0dw0FkCF/jWY8kttcY4f599GLTSjh2OCuuhdTkJQsEcZzBqbXZGKMK2OqW1oZsjtf/gQA==}
     engines: {node: '>=8'}
     hasBin: true
 
@@ -4192,6 +4202,11 @@ snapshots:
       resolve-from: 4.0.0
 
   import-local@3.1.0:
+    dependencies:
+      pkg-dir: 4.2.0
+      resolve-cwd: 3.0.0
+
+  import-local@3.2.0:
     dependencies:
       pkg-dir: 4.2.0
       resolve-cwd: 3.0.0
