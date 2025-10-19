@@ -40,9 +40,9 @@ module.exports = class Command {
       })
     })
     runner.then(()=>{
-      log.info('命令执行完成')
+      log.info('end')
     }).catch((err)=>{
-      log.error('命令执行失败',err)
+      log.error('end with error',err)
     })
   }
 

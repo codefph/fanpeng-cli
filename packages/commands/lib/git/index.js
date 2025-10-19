@@ -1,6 +1,7 @@
 const log = require('@fanpeng-cli/utils/log')
 const spawn = require('cross-spawn')
 const Command = require('../command')
+const prompts = require('@clack/prompts')
 function factory(argv) {
   return new GitCommand(argv)
 }
@@ -8,34 +9,75 @@ function factory(argv) {
 class GitCommand extends Command {
 
   checkGitStatus() {
-    // 检查 git 状态
-    const result = spawn.sync('git', ['status', '--porcelain'])
-    if (result.status !== 0) {
-      log.error('git 状态异常')
-    }
+    
+  }
+
+  add(){
+    return new Promise(async (resolve, reject) => {
+       let isAdd = this.argv.force ? true : await prompts.confirm({
+        message: '是否执行 git add (git add .) 操作？',
+        initialValue: true,
+      })
+      if(prompts.isCancel(isAdd)) return process.exit(0)
+      if(!isAdd) return resolve(0)
+      this.loading = prompts.spinner()
+      this.loading.start('正在执行 git add 操作')
+      spawn('git', ['add', '.'],{ stdio: 'pipe' }).on('close', (code) => {
+        this.loading.stop()
+        log.info('add 执行结束')
+        resolve(code)
+      })
+    })
   }
 
   commit() {
-    this.checkGitStatus();
-    // 执行 git commit
-    const result = spawn.sync('git', ['commit', '-m', 'feat: init project'])
-    if (result.status !== 0) {
-      log.error('git commit 失败')
-    }
-    console.log(result)
+    return new Promise(async (resolve, reject) => {
+      let isCommit = this.argv.force ? true : await prompts.confirm({
+        message: '是否执行 git commit 操作？',
+        initialValue: true,
+      })
+      if(prompts.isCancel(isCommit)) return process.exit(0)
+      if(!isCommit) return resolve(0)
+      log.notice('commit 之前，请确保将需要 commit 的文件添加暂存区(git add .)')
+      spawn(`${this.pkgInfo?.name || 'npx'}`, ['cz-zh-cn'],{ stdio: 'inherit' }).on('close', (code) => {
+        log.info('commit 执行结束')
+        resolve(code)
+      })
+    })
+  }
+
+  push() {
+    return new Promise(async (resolve, reject) => {
+      let isPush = this.argv.force ? true : await prompts.confirm({
+        message: '是否执行 git push 操作？',
+        initialValue: true,
+      })
+      if(prompts.isCancel(isPush)) return process.exit(0)
+      if(!isPush) return resolve(0)
+      this.loading = prompts.spinner()
+      this.loading.start('正在执行 git push 操作')
+      spawn('git', ['push'],{ stdio: 'pipe' }).on('close', (code) => {
+        this.loading.stop()
+        log.info('push 执行结束')
+        resolve(code)
+      })
+    })
   }
 
   // 命令初始化
   initialize() {
-    console.log(this.argv)
-    // 
+
   }
 
   // 命令执行入口
-  execute() {
+  async execute() {
     // 执行commit
-    if (this.argv.commit) {
-      this.commit()
+    try {
+      await this.add()
+      await this.commit()
+      await this.push()
+    } catch (error) {
+      log.error(error)
     }
   }
 }

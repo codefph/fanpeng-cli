@@ -3,9 +3,9 @@ const command = {
   describe: 'git 相关操作',
   builder(yargs) {
     return yargs
-      .option('commit', {
+      .option('force', {
         type: 'boolean',
-        description: '执行 git commit',
+        description: '执行 git add, git commit, git push 操作。并且没有二次确认',
         default: false,
       })
   },
