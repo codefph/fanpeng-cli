@@ -8,8 +8,23 @@ function factory(argv) {
 // git command 具体实现
 class GitCommand extends Command {
 
-  checkGitStatus() {
-    
+  // 判断当前目录是否初始化git
+  async isGitRepo() {
+    let status = spawn.sync('git', ['rev-parse', '--is-inside-work-tree'], { stdio: 'ignore' }).status
+    if(status !== 0){
+      let isInit = await prompts.confirm({
+        message: '当前目录不是 git 仓库，是否初始化 git 仓库？',
+        initialValue: true,
+      })
+      if(!isInit || prompts.isCancel(isInit)) return process.exit(0)
+      spawn.sync('git', ['init'], { stdio: 'ignore' })
+    }
+    return true
+  }
+
+  // 检查当前目录是否初始化git
+  async checkGitStatus() {
+    await this.isGitRepo()    
   }
 
   add(){
@@ -65,14 +80,18 @@ class GitCommand extends Command {
   }
 
   // 命令初始化
-  initialize() {
-
+  async initialize() {
+    await this.checkGitStatus()
   }
 
   // 命令执行入口
   async execute() {
     // 执行commit
     try {
+      if(this.argv.merge){
+        spawn.sync('git', ['merge', '--no-ff'], { stdio: 'ignore' })
+      }
+
       await this.add()
       await this.commit()
       await this.push()
