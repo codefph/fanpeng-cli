@@ -1,10 +1,10 @@
 {
   "name": "@fanpeng-cli/utils",
-  "version": "1.0.5",
+  "version": "1.0.9",
   "description": "> TODO: description",
   "homepage": "",
   "license": "ISC",
-  "type":"commonjs",
+  "type": "commonjs",
   "author": "perry <15712074094@163.com>",
   "main": "lib/index.js",
   "directories": {
